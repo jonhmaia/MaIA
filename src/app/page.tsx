@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ContactForm from "./ContactForm";
 import FaqAccordion from "./FaqAccordion";
 import HeroAnimation from "./HeroAnimation";
 import LogoCarousel from "./LogoCarousel";
@@ -66,6 +67,28 @@ function MailIcon({ className = "pillButtonIcon" }: { className?: string }) {
         d="m2 4.5 5 3.25L12 4.5"
         stroke="currentColor"
         strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CheckBadgeIcon() {
+  return (
+    <svg
+      className="touchCheck"
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="9" cy="9" r="8" fill="rgba(77, 163, 255, 0.16)" stroke="rgba(77, 163, 255, 0.55)" />
+      <path
+        d="m5.75 9.25 2 2 4.5-4.5"
+        stroke="#8ec8ff"
+        strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -303,7 +326,9 @@ export default function Home() {
       <SectionDivider />
 
       <section className="faqSection" id="faq" aria-labelledby="faq-heading">
-        <div className="sectionShell faqLayout">
+        <div className="faqAtmosphere" aria-hidden="true" />
+
+        <div className="sectionShell faqShell">
           <div className="faqIntro" data-reveal>
             <h2 id="faq-heading">Perguntas frequentes</h2>
             <p>Respostas diretas para as dúvidas que mais aparecem antes de começar um projeto.</p>
@@ -320,25 +345,38 @@ export default function Home() {
         <SmokeAtmosphere variant="closing" />
         <div className="closingBandFade" data-smoke-fade aria-hidden="true" />
 
-        <section className="finalCtaSection" id="contato" aria-labelledby="cta-heading">
-          <div className="finalCtaInner" data-reveal>
-            <div className="finalCtaContent sectionShell">
-              <h2 id="cta-heading">Tem uma ideia, um gargalo ou um produto para evoluir?</h2>
-              <p>
-                Conte o contexto em poucos minutos. A gente ajuda a enxergar o próximo passo com
-                clareza — sem compromisso de escopo fechado na primeira conversa.
-              </p>
-              <div className="finalCtaActions">
-                <a className="pillButton pillButtonLight" href="mailto:contato@maiainteligencia.com.br">
-                  Agendar diagnóstico <ArrowUpRightIcon />
-                </a>
-                <a className="pillButton pillButtonMint" href="mailto:contato@maiainteligencia.com.br">
-                  Enviar um e-mail <MailIcon />
-                </a>
+        <section className="touchSection" id="contato" aria-labelledby="cta-heading">
+          <div className="sectionShell">
+            <div className="touchPanel" data-reveal>
+              <div className="touchPanelLight" aria-hidden="true" />
+
+              <div className="touchAside">
+                <h2 id="cta-heading">Conte sobre o seu projeto</h2>
+
+                <ul className="touchChecks">
+                  <li>
+                    <CheckBadgeIcon />
+                    Respondemos em até 12 horas úteis
+                  </li>
+                  <li>
+                    <CheckBadgeIcon />
+                    Assinamos NDA se você precisar
+                  </li>
+                  <li>
+                    <CheckBadgeIcon />
+                    Você fala direto com quem constrói
+                  </li>
+                </ul>
+
+                <div className="touchAsideFoot">
+                  <a className="touchMail" href="mailto:contato@maiainteligencia.com.br">
+                    <MailIcon className="touchMailIcon" />
+                    contato@maiainteligencia.com.br
+                  </a>
+                </div>
               </div>
-              <a className="finalCtaMail" href="mailto:contato@maiainteligencia.com.br">
-                contato@maiainteligencia.com.br
-              </a>
+
+              <ContactForm />
             </div>
           </div>
         </section>
@@ -363,20 +401,13 @@ export default function Home() {
                 <div>
                   <strong>Contato</strong>
                   <a href="mailto:contato@maiainteligencia.com.br">contato@maiainteligencia.com.br</a>
-                  <a
-                    href="https://instagram.com/maiainteligencia"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Instagram
-                  </a>
                 </div>
               </div>
             </div>
 
             <div className="footerBottom">
               <span>© {new Date().getFullYear()} MaIA Inteligência. Todos os direitos reservados.</span>
-              <span>Belém — PA</span>
+              <span>Construído sob o sol escaldante de Goiás</span>
             </div>
           </div>
         </footer>
