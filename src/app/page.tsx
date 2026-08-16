@@ -8,8 +8,10 @@ import LampLight from "./LampLight";
 import SectionDivider from "./SectionDivider";
 import SmokeAtmosphere from "./SmokeAtmosphere";
 import ProcessTimeline from "./ProcessTimeline";
+import ProjectsCarousel from "./ProjectsCarousel";
 import ServicesStair from "./ServicesStair";
 import TypewriterWords from "./TypewriterWords";
+import { getProjetosMaia } from "@/lib/projetos";
 
 function Brand({ priority = false }: { priority?: boolean }) {
   return (
@@ -96,52 +98,9 @@ function CheckBadgeIcon() {
   );
 }
 
-const cases = [
-  {
-    client: "ShipSmart",
-    segment: "Logística e comércio exterior",
-    logo: "/logos/shipsmart-logo.svg",
-    logoWidth: 140,
-    logoHeight: 40,
-    challenge:
-      "Operação dependia de fluxos manuais e ferramentas desconectadas para acompanhar pedidos e comunicação com clientes.",
-    solution:
-      "Plataforma sob medida que unificou operação, acompanhamento e comunicação em um fluxo contínuo e mais previsível.",
-    result:
-      "Produto em operação com processos centralizados e menos retrabalho no dia a dia da equipe.",
-    visual: "ship",
-  },
-  {
-    client: "Capim",
-    segment: "Agronegócio e crédito",
-    logo: "/logos/logo capim.svg",
-    logoWidth: 140,
-    logoHeight: 40,
-    challenge:
-      "Era preciso transformar uma jornada complexa de crédito em uma experiência clara, confiável e pronta para escalar.",
-    solution:
-      "Sistema digital sob medida, com experiência guiada e arquitetura preparada para evolução contínua do produto.",
-    result:
-      "Jornada mais clara para o usuário e base técnica estável para crescer sem refazer o produto do zero.",
-    visual: "capim",
-  },
-  {
-    client: "AUVP Capital",
-    segment: "Investimentos e finanças",
-    logo: "/logos/AUVP-CAPITAL-HORIZONTAL-AMARELA.svg",
-    logoWidth: 160,
-    logoHeight: 40,
-    challenge:
-      "A marca precisava de presença digital sólida e de um produto alinhado à confiança exigida pelo mercado financeiro.",
-    solution:
-      "Experiência digital sob medida, com identidade consistente e estrutura preparada para comunicação e operação.",
-    result:
-      "Presença digital mais profissional, coerente com a marca e pronta para acompanhar a evolução do negócio.",
-    visual: "auvp",
-  },
-] as const;
+export default async function Home() {
+  const projetos = await getProjetosMaia();
 
-export default function Home() {
   return (
     <PageScroll>
       <section className="hero" id="inicio">
@@ -255,67 +214,36 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="projectsList">
-            {cases.map((item, index) => (
-              <article
-                key={item.client}
-                className={`projectCase${index % 2 === 1 ? " projectCaseReverse" : ""}`}
-                data-reveal
-              >
-                <div className="projectCopy">
-                  <div className="projectClient">
-                    <Image
-                      src={item.logo}
-                      alt={item.client}
-                      width={item.logoWidth}
-                      height={item.logoHeight}
-                      className="projectClientLogo"
-                    />
-                    <span>{item.segment}</span>
+          {projetos.length > 0 ? (
+            <ProjectsCarousel projetos={projetos} />
+          ) : (
+            <div className="projectsEmpty" data-reveal>
+              <div className="projectsEmptyVisual" aria-hidden="true">
+                <div className="projectScreen">
+                  <div className="projectScreenBar">
+                    <i /><i /><i />
                   </div>
-
-                  <dl className="projectFacts">
-                    <div>
-                      <dt>Desafio</dt>
-                      <dd>{item.challenge}</dd>
+                  <div className="projectScreenBody">
+                    <div className="projectScreenLines">
+                      <span /><span /><span />
                     </div>
-                    <div>
-                      <dt>Solução</dt>
-                      <dd>{item.solution}</dd>
-                    </div>
-                    <div>
-                      <dt>Resultado</dt>
-                      <dd>{item.result}</dd>
-                    </div>
-                  </dl>
-                </div>
-
-                <div className={`projectVisual projectVisual--${item.visual}`} aria-hidden="true">
-                  <div className="projectScreen">
-                    <div className="projectScreenBar">
-                      <i /><i /><i />
-                    </div>
-                    <div className="projectScreenBody">
-                      <div className="projectScreenBrand">
-                        <Image
-                          src={item.logo}
-                          alt=""
-                          width={item.logoWidth}
-                          height={item.logoHeight}
-                        />
-                      </div>
-                      <div className="projectScreenLines">
-                        <span /><span /><span />
-                      </div>
-                      <div className="projectScreenPanels">
-                        <span /><span />
-                      </div>
+                    <div className="projectScreenPanels">
+                      <span /><span />
                     </div>
                   </div>
                 </div>
-              </article>
-            ))}
-          </div>
+              </div>
+
+              <h3>Novos cases em construção.</h3>
+              <p>
+                Estamos preparando os projetos que saíram do papel e entraram em operação.
+                Enquanto isso, o próximo pode ser o seu.
+              </p>
+              <a className="pillButton pillButtonMint" href="mailto:contato@maiainteligencia.com.br">
+                Fale com a MaIA <ArrowUpRightIcon />
+              </a>
+            </div>
+          )}
         </div>
       </section>
 
