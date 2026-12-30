@@ -4,6 +4,11 @@ import type { Tables } from "./supabase/types";
 export type ProjetoMaia = Tables<"projetos_maia">;
 
 export async function getProjetosMaia(): Promise<ProjetoMaia[]> {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    console.warn("[projetos_maia] variáveis do Supabase ausentes: a seção de projetos fica vazia.");
+    return [];
+  }
+
   const supabase = createSupabasePublic();
 
   const { data, error } = await supabase

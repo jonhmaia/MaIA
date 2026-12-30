@@ -301,7 +301,7 @@ export default function ProjetoForm({ projeto }: ProjetoFormProps) {
           <a className="adminGhostButton" href="/admin">
             Cancelar
           </a>
-          <button className="pillButton pillButtonLight" type="submit" disabled={pending}>
+          <button className="botao botaoCheio" type="submit" disabled={pending}>
             {pending ? "Salvando…" : projeto ? "Salvar alterações" : "Cadastrar projeto"}
           </button>
         </div>
@@ -348,7 +348,7 @@ export default function ProjetoForm({ projeto }: ProjetoFormProps) {
                 <span className="projectVisit">
                   Visitar site
                   <svg
-                    className="pillButtonIcon"
+                    className="seta"
                     width="12"
                     height="12"
                     viewBox="0 0 14 14"

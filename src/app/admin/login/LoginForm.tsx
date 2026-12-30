@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useActionState } from "react";
+import Wordmark from "@/app/Wordmark";
 import { loginAction, type AuthFormState } from "@/lib/actions/auth";
 
 export default function LoginForm() {
@@ -12,14 +12,7 @@ export default function LoginForm() {
 
   return (
     <form className="loginCard" action={formAction}>
-      <Image
-        src="/logo.png"
-        alt="MaIA"
-        width={112}
-        height={32}
-        className="loginLogo"
-        priority
-      />
+      <Wordmark />
 
       <div className="loginHeading">
         <h1>Painel de projetos</h1>
@@ -58,7 +51,7 @@ export default function LoginForm() {
         </p>
       ) : null}
 
-      <button className="pillButton pillButtonMint loginSubmit" type="submit" disabled={pending}>
+      <button className="botao botaoCheio loginSubmit" type="submit" disabled={pending}>
         {pending ? "Entrando…" : "Entrar no painel"}
       </button>
     </form>

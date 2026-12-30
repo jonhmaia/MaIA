@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { redirect } from "next/navigation";
+import Wordmark from "@/app/Wordmark";
 import { logoutAction } from "@/lib/actions/auth";
 import { createSupabaseServer } from "@/lib/supabase/server";
+import AdminNav from "./AdminNav";
 
 export const metadata: Metadata = {
-  title: "Admin — MaIA",
+  title: "Admin | MaIA",
   robots: { index: false, follow: false },
 };
 
@@ -25,10 +26,12 @@ export default async function AdminLayout({
     <div className="adminShell">
       <header className="adminTopbar">
         <div className="adminTopbarInner">
-          <a className="adminBrand" href="/admin" aria-label="Painel MaIA">
-            <Image src="/logo.png" alt="MaIA" width={84} height={24} priority />
-            <span>Projetos</span>
-          </a>
+          <div className="adminBrand">
+            <a href="/admin" aria-label="Painel MaIA">
+              <Wordmark />
+            </a>
+            <AdminNav />
+          </div>
 
           <div className="adminTopbarActions">
             <a className="adminGhostLink" href="/" target="_blank" rel="noreferrer">

@@ -4,7 +4,7 @@ import { createSupabaseServer } from "@/lib/supabase/server";
 import LoginForm from "./LoginForm";
 
 export const metadata: Metadata = {
-  title: "Admin — MaIA",
+  title: "Admin | MaIA",
   robots: { index: false, follow: false },
 };
 

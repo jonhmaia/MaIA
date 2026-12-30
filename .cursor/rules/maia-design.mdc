@@ -1,58 +1,104 @@
 ---
-description: Diretrizes de design MaIA — marca azul do hero e marcas
+description: Diretrizes de design MaIA, gravura do cerrado goiano em tema claro e escuro
 alwaysApply: true
 ---
 
-# Design MaIA (marca azul)
+# Design MaIA (cerrado goiano)
 
-Fonte da verdade visual: seções **hero** e **marcas** (`heroFoot` + `LampLight`). Toda UI nova deve parecer continuação dessas seções, não outro produto.
+Fonte da verdade visual: a hero (`src/app/CenaCerrado.tsx`) nos dois temas. Toda UI nova deve parecer impressa com a mesma tinta e no mesmo papel.
 
-## Tokens (usar sempre)
+## Conceito
 
-Definidos em `src/app/globals.css` `:root`:
+O cerrado é a floresta invertida: a raiz sustenta a copa. A MaIA trabalha igual, fundação antes da tela. **Raízes profundas** é o tema da companhia: a raiz é o fio condutor do site e das peças. A noite tem lua, o dia tem sol, e o sol é o ponto do "i" do wordmark.
 
-- Fundo: `#000000` / `--deep` — preto puro, sem cream/off-white
-- Superfície: `--surface` `#0c0c0c`, soft `--deep-soft` `#0a0a0a`
-- Texto: `--ink` `#f2f4f1`, muted `--muted` `rgba(255,255,255,0.48)`
-- Acento (nome legado `--mint`, cor **azul**): `#4da3ff`
-- Acento forte: `--mint-strong` `#2388ff`
-- Glow/luz: `rgba(77, 163, 255, …)`, highlights `#8ec8ff` / `#8ec8ff`
-- Linha: `--line` `rgba(255,255,255,0.12)`
-- Fonte: `--font-geist-sans` (Geist), letter-spacing negativo em headlines
+## Tokens (`src/app/globals.css`)
 
-## Atmosfera (hero + marcas)
+| Token | Noite | Dia | Uso |
+| --- | --- | --- | --- |
+| `--bg` | `#0d131d` | `#f7ecd6` | fundo da página |
+| `--bg-2` | `#121a27` | `#fcf5e6` | campos, molduras |
+| `--ink` | `#fcefd5` | `#0e1628` | texto e traço |
+| `--muted` | `#bbb3a4` | `#4b5060` | texto de apoio |
+| `--line` | creme 17% | marinho 20% | linhas finas |
+| `--accent` | `#e2633f` | `#d94e2c` | pontos, foco, hover do botão cheio |
+| `--accent-text` | `#ee7d58` | `#b0381a` | vermelhão em texto (contraste AA) |
 
-- Base preta flat; atmosfera via **luz azul difusa** (radiais/cones blur), não via cards nem gradientes roxos
-- Referência de luz: `LampLight` — ambient + cone + core em azuis `rgba(77/90/120/160/210, …, 255)`
-- Separadores: beam azul discreto (`SectionDivider`), não hairline denso tipo jornal
-- CTAs: pill branco (`pillButtonLight`) ou azul (`pillButtonMint` + glow azul fraco); hover pode ir para `--mint` / `--mint-strong`
+- O tema fica em `data-theme` no `<html>`; `tema.ts` define antes da primeira pintura
+- `.metodo` redeclara os tokens da noite: debaixo da terra é sempre escuro
 
-## Tipografia e layout
+## Tipografia
 
-- Headlines grandes, peso ~430–520, `letter-spacing: -0.06em` a `-0.073em`, `line-height` ~0.9–0.95
-- Um propósito por seção: marca/headline, uma frase de apoio, um grupo de CTA
-- Hero: composição única full-bleed; sem cards, badges flutuantes, stat strips ou overlays no primeiro viewport
-- Shell: `.sectionShell` (`min(1240px, 100% - 48px)`)
+- Títulos: Newsreader 300, `letter-spacing` de `-0.02em` a `-0.032em`, `line-height` ~1.02
+- Números grandes: Newsreader 200
+- Texto e interface: Figtree 400/500, corpo de 17px
+
+## Ilustração
+
+- Gravura de uma tinta: hachura, sem gradiente liso, sem contorno vetorial uniforme
+- Repertório: pequizeiro (casca grossa rachada, folhas grandes em trio, pequi), buriti e vereda, chapada, canela-de-ema, chuveirinho, capim, lobo-guará
+- Arquivos em `public/brand/`; originais em `output/branding/`
+- Peças de uma cor entram como `mask` com `background: var(--ink)`
+
+## Raiz (tema da marca)
+
+- `RaizProfunda.tsx` + `src/lib/raiz.ts`: acima de `860px`, nasce no pé do pequizeiro, desce pela margem esquerda com a leitura e termina no chão da árvore branca de "Como trabalhamos". No celular (`<= 860px`), a raiz principal some e o conteúdo ocupa a largura simétrica de `.shell`
+- Da ponta da raiz da árvore branca sai um fio bem fino, que desce no corredor entre as duas colunas (margem direita no celular, mesmo sem a raiz principal), fica anguloso e cai na gravura do rodapé como relâmpago, uma vez por visita
+- O corredor entre as colunas de dúvidas, contato e rodapé precisa ficar livre (56px no mínimo)
+- O relâmpago pisca só duas vezes e não existe com `prefers-reduced-motion`; nada de glow
+- A margem esquerda (`--raiz` em `.pagina`) é dela: nada de conteúdo ali; laterais só nos respiros entre seções, nunca sobre texto
+- Tinta da seção que atravessa (inverte em `.metodo`); a ponta é o único vermelhão e some quando vira relâmpago
+- Raiz cresce e não encolhe; seção nova precisa de `.shell` como filho direto para o respiro ser medido
+
+## Campo (seção de números)
+
+- `Campo.tsx` + `src/lib/campo.ts`: corte na terra, com "+70" em cima e "R$ 1,5 bi" embaixo. São 70 plantas desenhadas, uma por projeto (`PROJETOS`), e a raiz de cada uma; mudou o número, muda o desenho
+- No celular cabem menos plantas, por isso a frase "Cada broto é um deles" some
+- O desenho mede os textos e desvia deles: nunca traço sobre número. Cresce uma vez, quando a leitura chega
+- Forma das árvores é fixa por semente (`MUDAS`) e escolhida a olho: tronco curto, bifurcação baixa, copa larga e aberta
+
+## Conversa (contato em passos)
+
+- `Conversa.tsx` + `src/content/conversa.ts`: abre em todo link para `#contato` e em botão com `data-objetivo`. CTA novo só precisa apontar para `#contato`
+- Uma pergunta por tela, no máximo cinco passos. A raiz da árvore branca é a barra de progresso: desce a cada resposta, com o ponto vermelhão na ponta; o trecho que falta aparece como veio na pedra
+- O lado da terra é sempre noite, nos dois temas; no celular vira uma faixa que acompanha a ponta
+- Com `RESEND_API_KEY` o pedido sai pelo servidor; sem ela, por `mailto`, com Gmail e cópia como saída. Só dizer "enviado" quando o servidor confirmar
+
+## Pagamento (`/pagar`)
+
+- Cobrança escrita no céu da gravura, à esquerda; caminho do pagamento à direita. O recorte da gravura começa depois da copa: texto só no céu
+- Lista de formas com linha fina; o ponto vermelhão marca a escolhida. QR Code é sempre tinta marinho em papel claro (`--qr-papel`, `--qr-tinta`), nos dois temas
+- Gesto único: quando o pagamento entra, o sol nasce atrás da linha do chão
+- Campo de cartão é iframe da Stripe: a moldura é nossa (`campoStripe`) e as cores vão resolvidas em `Cartao.tsx`
+
+## E-mail
+
+- Modelos em `src/lib/email/`: tabela, estilo inline e as cores de `globals.css` já resolvidas (`NOITE` e `DIA`)
+- Topo em gravura que se dissolve no papel; lista com linha fina; um botão; fecho com a árvore branca na terra
+- A confirmação só repete o primeiro nome e respostas das nossas listas. Texto livre do formulário nunca vai para um endereço não confirmado
+
+## Layout
+
+- `.shell`: `min(1320px, 100% - 96px)`; colunas `0.94fr / 1fr` alinhadas entre seções
+- Listas com linha fina em vez de cards; moldura só para tela de projeto e campos
+- Botões pill (`botaoCheio`, `botaoLinha`); molduras com raio de 6px
+- Texto da hero sempre no céu, nunca sobre a copa
 
 ## Motion
 
-- Preferir GSAP + ScrollTrigger (padrão do repo: `useGSAP`, `matchMedia`, `prefers-reduced-motion`)
-- Movimento a serviço de hierarquia (reveal, pin, scrub), não ruído decorativo
-- Sempre oferecer fallback estático com `prefers-reduced-motion: reduce`
+- GSAP + ScrollTrigger (`useGSAP`, `matchMedia`)
+- Um gesto por seção: vaga-lumes (noite) ou poucas folhas secas (dia) na hero, raiz que desce a página inteira, troca de tema a partir do botão
+- Marcas parceiras (`MarcasCarrossel`): faixa contínua e lenta, que para com o mouse, arrasta e tem botão de pausa; com movimento reduzido vira grade
+- Fallback estático com `prefers-reduced-motion: reduce`
 
-## Proibido neste projeto
+## Conteúdo
 
-- Roxo / indigo / violet como acento
-- Verde mint real, teal ou neon não-azul (mesmo com token `--mint`)
-- Fundo cream `#F4F1EA` / terracotta / serif “editorial”
-- Layout broadsheet (regras finas densas, zero radius, colunas jornal)
-- Cards no hero; cards só quando forem container de interação necessária
-- Emojis decorativos; pills/clusters de stats competindo com a marca
+- Depoimentos em `src/content/depoimentos.ts`: `texto` só recebe fala aprovada pela pessoa
+- Números de resultado precisam de fonte que a MaIA consiga mostrar
 
-## Checklist rápido
+## Proibido
 
-1. Fundo preto + acento `#4da3ff`?
-2. Luz/atmosfera azul como no hero/marcas?
-3. Tipografia Geist, headlines apertadas?
-4. Sem roxo/verde/cream?
-5. Reduced-motion tratado?
+- Azul neon, roxo, verde mint, gradiente decorativo, glow, glassmorphism
+- Vermelhão em áreas grandes (exceto o sol)
+- Leitura japonesa: flor de cinco pétalas, pétala caindo, copa em nuvem, silhueta de bonsai ou cerejeira
+- Eyebrow em caixa alta, numeração que não seja sequência real, emoji decorativo
+- Cor fixa em componente: tudo passa pelos tokens

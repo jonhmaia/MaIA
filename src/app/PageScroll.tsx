@@ -30,8 +30,8 @@ export default function PageScroll({ children }: { children: ReactNode }) {
         gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
           gsap.from(el, {
             autoAlpha: 0,
-            y: 40,
-            duration: 0.85,
+            y: 24,
+            duration: 0.8,
             ease: "power3.out",
             scrollTrigger: {
               trigger: el,
@@ -55,19 +55,6 @@ export default function PageScroll({ children }: { children: ReactNode }) {
               trigger: group,
               start: "top 85%",
               toggleActions: "play none none none",
-            },
-          });
-        });
-
-        gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-          gsap.to(el, {
-            yPercent: -8,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el.closest("section") ?? el,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
             },
           });
         });

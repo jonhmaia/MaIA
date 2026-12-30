@@ -18,7 +18,7 @@ export default async function AdminHomePage() {
           <h1>Projetos do site</h1>
           <p>Cases exibidos na seção “Projetos” da página inicial.</p>
         </div>
-        <Link className="pillButton pillButtonLight" href="/admin/projetos/novo">
+        <Link className="botao botaoCheio" href="/admin/projetos/novo">
           Novo projeto
         </Link>
       </div>
@@ -73,7 +73,7 @@ export default async function AdminHomePage() {
             Cadastre o primeiro case: marca, domínio do mercado, desafio, solução, resultado e a
             mídia (embed do site ou imagem ilustrativa).
           </p>
-          <Link className="pillButton pillButtonMint" href="/admin/projetos/novo">
+          <Link className="botao botaoCheio" href="/admin/projetos/novo">
             Cadastrar primeiro projeto
           </Link>
         </div>

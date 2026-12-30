@@ -10,7 +10,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const faqs = [
   {
     q: "Que tipos de projeto a MaIA desenvolve?",
-    a: "Sites, sistemas sob medida, agentes de IA, automação de processos e refatoração de sistemas — da primeira versão ao produto em evolução contínua.",
+    a: "Inteligência artificial agêntica, diagnóstico e estruturação digital de setores estratégicos, sistemas e ecossistemas sob medida, sites profissionais, refatoração, implementação e treinamento.",
   },
   {
     q: "Vocês trabalham com uma ideia ainda não validada?",
@@ -106,7 +106,6 @@ export default function FaqAccordion() {
                 aria-controls={`faq-panel-${index}`}
                 onClick={() => setOpenIndex(isOpen ? -1 : index)}
               >
-                <span className="faqNum">{String(index + 1).padStart(2, "0")}</span>
                 <span className="faqQuestion">{item.q}</span>
                 <span className="faqToggle" aria-hidden="true">
                   <i />

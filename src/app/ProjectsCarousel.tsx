@@ -3,27 +3,7 @@
 import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
 import type { ProjetoMaia } from "@/lib/projetos";
-
-function ArrowUpRightIcon() {
-  return (
-    <svg
-      className="pillButtonIcon"
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M3.5 10.5 10.5 3.5M10.5 3.5H5.25M10.5 3.5v5.25"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+import Seta from "./Seta";
 
 function ChevronIcon({ direction }: { direction: "prev" | "next" }) {
   return (
@@ -116,7 +96,7 @@ export default function ProjectsCarousel({ projetos }: { projetos: ProjetoMaia[]
             aria-roledescription="slide"
             aria-label={`${index + 1} de ${total}`}
           >
-            <article className={`projectCase${index % 2 === 1 ? " projectCaseReverse" : ""}`}>
+            <article className="projectCase">
               <div className="projectCopy">
                 <div className="projectClient">
                   {projeto.logo_url ? (
@@ -161,37 +141,39 @@ export default function ProjectsCarousel({ projetos }: { projetos: ProjetoMaia[]
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Visitar site <ArrowUpRightIcon />
+                    Visitar site <Seta />
                   </a>
                 ) : null}
               </div>
 
-              <div className="projectVisual">
-                <div className="projectScreen">
-                  <div className="projectScreenBar">
-                    <i /><i /><i />
-                  </div>
-                  {projeto.media_type === "site" && projeto.embed_url ? (
-                    <iframe
-                      className="projectScreenLive"
-                      src={projeto.embed_url}
-                      title={`Site ${projeto.marca}`}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      tabIndex={-1}
-                    />
-                  ) : projeto.imagem_url ? (
-                    <div className="projectScreenShot">
-                      <Image
-                        src={projeto.imagem_url}
-                        alt={`Projeto ${projeto.marca}`}
-                        width={840}
-                        height={560}
-                      />
+              {(projeto.media_type === "site" && projeto.embed_url) || projeto.imagem_url ? (
+                <div className="projectVisual">
+                  <div className="projectScreen">
+                    <div className="projectScreenBar">
+                      <i /><i /><i />
                     </div>
-                  ) : null}
+                    {projeto.media_type === "site" && projeto.embed_url ? (
+                      <iframe
+                        className="projectScreenLive"
+                        src={projeto.embed_url}
+                        title={`Site ${projeto.marca}`}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        tabIndex={-1}
+                      />
+                    ) : projeto.imagem_url ? (
+                      <div className="projectScreenShot">
+                        <Image
+                          src={projeto.imagem_url}
+                          alt={`Projeto ${projeto.marca}`}
+                          width={840}
+                          height={560}
+                        />
+                      </div>
+                    ) : null}
+                  </div>
                 </div>
-              </div>
+              ) : null}
             </article>
           </div>
         ))}
